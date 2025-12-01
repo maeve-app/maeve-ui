@@ -67,12 +67,16 @@ export interface ChatStreamRequest {
 /**
  * Stream chat messages with Server-Sent Events (SSE)
  * Provides real-time typing effect as AI generates response
+ * 
+ * NOTE: API_BASE_URL should NOT include /api - we append it here
  */
 export async function streamChatMessage(
   request: ChatStreamRequest,
   callbacks: StreamCallbacks
 ): Promise<void> {
+  // Get base URL from environment (should NOT include /api)
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://maeve-backend.onrender.com';
+  // Append /api/chat/stream to base URL
   const url = `${API_BASE_URL}/api/chat/stream`;
 
   console.log('🌊 [StreamAPI] Starting stream...', {

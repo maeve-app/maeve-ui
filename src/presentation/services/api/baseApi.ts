@@ -2,10 +2,16 @@ import firebaseAuthService from '../../../services/firebaseAuthService';
 
 /**
  * Base API configuration and utilities
+ * 
+ * IMPORTANT: 
+ * - API_BASE_URL should NOT include /api at the end
+ * - The /api path is automatically appended in apiRequest()
+ * - Example: https://maeve-backend.onrender.com (NOT https://maeve-backend.onrender.com/api)
  */
 
-// TEMPORARY: Hardcode Python backend URL to bypass env issues
-export const API_BASE_URL = 'https://maeve-backend.onrender.com';
+// Get base URL from environment or use default
+// NOTE: Do NOT include /api - it's appended automatically
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://maeve-backend.onrender.com';
 
 // Debug: Log the API URL being used
 console.log('🔗 [API] Base URL:', API_BASE_URL);

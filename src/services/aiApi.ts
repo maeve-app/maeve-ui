@@ -4,7 +4,8 @@ import type { ConversationContext } from '../types/legalContext';
 import firebaseAuthService from './firebaseAuthService';
 
 // Backend API Configuration - uses Vite's import.meta.env for environment variables
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
+// NOTE: Base URL should NOT include /api - we append it below
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 /**
  * Send a message to the AI API
@@ -47,7 +48,7 @@ export async function sendMessage(
 
     // Route to the specific provider endpoint
     const endpoint = provider === 'claude' ? 'claude/messages' : 'ollama/messages';
-    const url = `${API_BASE_URL}/${endpoint}`;
+    const url = `${API_BASE_URL}/api/${endpoint}`;
     
     console.log('🚀 [Frontend] AI API Call Started');
     console.log('📍 Provider:', provider.toUpperCase());

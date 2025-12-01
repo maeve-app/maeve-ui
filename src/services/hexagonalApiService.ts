@@ -1,11 +1,15 @@
 /**
  * Hexagonal Architecture API Service
  * Replaces direct Firebase calls with new backend API calls
+ * 
+ * NOTE: API_BASE_URL should NOT include /api at the end
+ * The /api path is automatically appended in each API call
  */
 
 import firebaseAuthService from './firebaseAuthService';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
+// Get base URL from environment (should NOT include /api)
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
 
 export interface MessageResponse {
   conversationId: string;

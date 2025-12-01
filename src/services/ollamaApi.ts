@@ -1,8 +1,9 @@
 import type { Message } from '../types';
 
 // Backend API Configuration - uses Vite's import.meta.env for environment variables
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
-const API_URL = `${API_BASE_URL}/ollama/messages`;
+// NOTE: Base URL should NOT include /api - we append it below
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
+const API_URL = `${API_BASE_URL}/api/ollama/messages`;
 
 interface OllamaMessage {
   role: 'user' | 'assistant' | 'system';

@@ -98,10 +98,11 @@ class FirebaseAuthService {
    * Verify token with backend
    */
   private async verifyWithBackend(idToken: string): Promise<void> {
-    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
+    // Get base URL from environment (should NOT include /api)
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
     
     try {
-      const response = await fetch(`${API_BASE_URL}/auth/firebase/verify`, {
+      const response = await fetch(`${API_BASE_URL}/api/auth/firebase/verify`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -126,10 +127,11 @@ class FirebaseAuthService {
    * Notify backend of logout
    */
   private async notifyBackendLogout(): Promise<void> {
-    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
+    // Get base URL from environment (should NOT include /api)
+    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
     
     try {
-      await fetch(`${API_BASE_URL}/auth/logout`, {
+      await fetch(`${API_BASE_URL}/api/auth/logout`, {
         method: 'POST',
         credentials: 'include'
       });
